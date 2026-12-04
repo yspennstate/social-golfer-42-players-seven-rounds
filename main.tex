@@ -1,0 +1,797 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+
+\title[Forty-two social golfers]{Forty-two social golfers cannot play eight rounds in groups of six}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{05B30, 05B25, 05C50}
+\keywords{social golfer problem, resolvable packing, symmetric configuration, line graph, least eigenvalue $-2$}
+
+\begin{abstract}
+In the social golfer problem, $W(g,p)$ is the largest number of rounds in which $gp$ players can be split into $g$
+groups of $p$ players, with no two players in a common group twice. The tables of Witt-D\"orring and of Miller,
+Valkov and Abel record $7\le W(7,6)\le8$. We prove $W(7,6)=7$: forty-two players can play seven rounds in groups of
+six, but not eight. We also prove $W(6,5)=6$. The proof is a general equivalence. For $q\ge6$, there are $q+1$ rounds on $q(q-1)$ players in $q$ groups of size $q-1$ if
+and only if there is a symmetric configuration $((q^2+q+2)_{q+1})$, that is, one of deficiency one. The forward direction
+uses the theorem of Cameron, Goethals, Seidel and Shult on graphs with least eigenvalue $-2$. A classical determinant
+argument shows that such a configuration exists only if $q-1$ or $q+1$ is a perfect square. Hence $W(q,q-1)=q$ for every prime
+power $q\ge6$ for which neither $q-1$ nor $q+1$ is a square. This includes every power of $7$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The social golfer problem goes back to a question posed in 1998 to the newsgroup sci.op-research: for how many weeks
+can $32$ golfers play in groups of $4$ so that no two of them play together more than once~\cite[Section~2.1]{MVAarx}?
+In general it asks for schedules of the following kind. There are $gp$ players, where $g\ge1$ and $p\ge2$
+are integers. In each round the players are split into $g$ groups of $p$ players. No two players may be in a common group
+in more than one round. Following Witt-D\"orring~\cite[Section~2]{WD}, we write $W(g,p)$ for the largest number of
+rounds of such a schedule. A player meets $p-1$ other players in each round. These are new players every round, and
+there are only $gp-1$ other players. This gives the pair-counting bound
+\begin{equation}\label{eq:E}
+W(g,p)\le E(g,p):=\Bigl\lfloor\frac{gp-1}{p-1}\Bigr\rfloor,
+\end{equation}
+which is equation~(1) of~\cite{WD}. Computational approaches to the problem include constraint programming and
+symmetry reduction; see Harvey and Winterer~\cite{HW}, Miller, Valkov and Abel~\cite{MVA}, and Triska and
+Musliu~\cite{TM}, as cited in~\cite[Section~1]{WD}.
+
+Witt-D\"orring's frontier table covers all pairs $2\le g,p\le50$~\cite[Section~4.1]{WD}. For each pair it records a
+comparison lower bound $L(g,p)$, a constructed number of rounds $C(g,p)$ and a proved upper bound
+$U(g,p)$~\cite[Section~2]{WD}. Its literature comparison runs to 25 July 2026~\cite[Section~5]{WD}. Consider seven groups
+of six, that is, $42$ players. Table~3 of~\cite{WD} prints $C(7,6)=7$. The numerical table supplied with~\cite{WD} gives
+$L(7,6)=C(7,6)=7$ and $U(7,6)=8$, and marks the value as not exact. There the lower bound is credited to J\"ager,
+Markstr\"om, \"Ohman and Shcherbak~\cite[Tables~7 and~8]{JMOS} and to Miller, Valkov and Abel~\cite[Table~4]{MVA}. The
+upper bound is credited to the partner-count bound of Triska and Musliu~\cite{TM}. All three are as cited
+in~\cite{WD}. The upper bound equals $E(7,6)=\lfloor41/5\rfloor=8$ from~\eqref{eq:E}. So the table records
+\[
+7\le W(7,6)\le8.
+\]
+The arXiv version of the work of Miller, Valkov and Abel gives the same interval. Its Table~B6 lists, for $42$ players
+in groups of six, a solution with $7$ rounds, the resolvable transversal design $\mathrm{RTD}(6,7)$, and $8$ as the
+maximum possible number of rounds~\cite[Appendix~B, Table~B6]{MVAarx}. For $30$ players in groups of five, its
+Table~B5 lists a solution with $6$ rounds and $7$ as the maximum possible number~\cite[Table~B5 and
+Example~4]{MVAarx}; this maximum is $E(6,5)=\lfloor29/4\rfloor=7$. Our first result closes both intervals.
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item $W(7,6)=7$. That is, $42$ players can play seven rounds in seven groups of six with no pair of players together
+twice, and they cannot play eight such rounds.
+\item $W(6,5)=6$. That is, $30$ players can play six rounds in six groups of five with no pair of players together
+twice, and they cannot play seven such rounds.
+\end{enumerate}
+\end{theorem}
+
+Seven rounds on $42$ players come from the resolvable transversal design $\mathrm{RTD}(6,7)$ (Lemma~\ref{lem:affine}),
+and six rounds on $30$ players from the published best-known solution for $30$ players in groups of five, by
+Pegg~\cite{Pegg} and in Harvey's CSPLib results~\cite{HarveyCSP}, as cited in~\cite[Section~3]{MVAarx}, which records
+it as~\cite[Example~4]{MVAarx}. The new part
+of Theorem~\ref{thm:main} is the two upper bounds: eight rounds on $42$ players and seven rounds on $30$ players are
+impossible. As far as we know, both bounds are new. The proof goes through two general results. To state them we need
+configurations.
+
+A \emph{symmetric configuration} $(v_k)$ consists of a set of $v$ \emph{points} and a set of $v$ \emph{lines}, where
+$v,k\ge1$ are integers and each line is a set of points. Each line has $k$ points. Each point lies on $k$ lines. Two
+distinct points lie on at most one common line. Equivalently, a $(v_k)$ is given by a $v\times v$ matrix with entries
+$0$ and $1$ whose row sums and column sums all equal $k$, and which has no $2\times2$ submatrix of ones; rows are points,
+columns are lines. Fix a point $x$. Its $k$ lines contain $k(k-1)$ further points, and these are distinct, since two
+points share at most one line. Hence $v\ge k(k-1)+1$. The number $v-k(k-1)-1$ is the \emph{deficiency}. With $k=q+1$,
+deficiency one means $v=q^2+q+2$.
+
+\begin{theorem}\label{thm:equiv}
+Let $q\ge6$ be an integer. There is a schedule of $q+1$ rounds on $q(q-1)$ players in $q$ groups of size $q-1$, with no
+pair of players in a common group twice, if and only if there is a symmetric configuration $((q^2+q+2)_{q+1})$. The
+``if'' part holds for every integer $q\ge3$.
+\end{theorem}
+
+\begin{theorem}\label{thm:det}
+Let $q\ge2$ be an integer, and suppose that a symmetric configuration $((q^2+q+2)_{q+1})$ exists. Put
+$s=(q^2+q+2)/2$. If $s$ is odd, then $q+1$ is a perfect square. If $s$ is even, then $q-1$ is a perfect square.
+Equivalently, $q-1$ or $q+1$ is a perfect square.
+\end{theorem}
+
+For $q\ge4$, the bound~\eqref{eq:E} gives $W(q,q-1)\le q+1$ (Lemma~\ref{lem:upper}). So Theorem~\ref{thm:equiv}
+decides when this bound is attained, and Theorem~\ref{thm:det} gives a necessary condition.
+
+Both sides of Theorem~\ref{thm:equiv} have names in design theory. We use the terminology of Miller, Valkov and
+Abel~\cite[Definition~7]{MVAarx}. A schedule of $q+1$ rounds on $q(q-1)$ players in groups of $q-1$ is the same as a
+resolvable $(q-1)$-GDD of type $2^{q(q-1)/2}$, whose groups are the pairs of players that never meet
+(Remark~\ref{rem:rgdd}). For $q=7$ this is a resolvable $6$-GDD of type $2^{21}$. A configuration
+$((q^2+q+2)_{q+1})$ is the same as a $(q+1)$-GDD of type $2^{(q^2+q+2)/2}$; such a design automatically has as many
+blocks as points (Remark~\ref{rem:sgdd}). Theorem~\ref{thm:det} is the corresponding case of the classical determinant conditions for
+such symmetric designs; we include its short proof. As far as we know, the new part of the paper is
+Theorem~\ref{thm:equiv} and its consequences, Theorem~\ref{thm:main} and Corollary~\ref{cor:list}.
+
+\begin{corollary}\label{cor:list}
+Let $q\ge6$ be an integer such that neither $q-1$ nor $q+1$ is a perfect square. Then $W(q,q-1)\le q$. If moreover $q$
+is a prime power, then $W(q,q-1)=q$. In particular:
+\begin{enumerate}
+\item for $6\le q\le50$ the hypothesis holds for every $q$ except $8,10,15,17,24,26,35,37,48,50$;
+\item a prime power $q\ge6$ fails the hypothesis if and only if $q=8$ or $q-1$ is a perfect square, and in the second
+case $q=b^e$ with $b$ a prime, $b\equiv1\pmod4$ and $e$ odd;
+\item the prime powers $q$ with $6\le q\le1000$ that fail the hypothesis are $8$, $17$, $37$, $101$, $197$, $257$, $401$, $577$ and $677$;
+\item $W(7^e,7^e-1)=7^e$ for every $e\ge1$.
+\end{enumerate}
+\end{corollary}
+
+Theorem~\ref{thm:main}(1) is the case $q=7$ of Corollary~\ref{cor:list}: neither $6$ nor $8$ is a perfect square.
+Theorem~\ref{thm:main}(2) is the case $q=6$, together with that six-round solution~\cite[Example~4]{MVAarx}.
+
+We sketch the proof of Theorem~\ref{thm:equiv}. In a schedule of $q+1$ rounds each player misses exactly one other
+player. We define a graph on the $q(q+1)$ groups, joining two groups of different rounds when they are disjoint. A
+comparison of two Gram matrices shows that this graph is connected and $q$-regular with least eigenvalue $-2$. By the
+theorem of Cameron, Goethals, Seidel and Shult, in the form given by Brouwer and Haemers~\cite[Theorem~8.4.1]{BH}
+(see also~\cite{CGSS}), it is then the line graph of a graph $H$. Counting shows
+that $H$ has $q+1$ vertices of degree $q$ and all other vertices of degree $2$. The stars at the vertices of degree
+$q$ split the groups into $q+1$ new partitions of the players. One new point for each round and one for each new
+partition then give the configuration. The converse deletes two disjoint lines. Theorem~\ref{thm:det} compares the
+determinant of the incidence matrix of the configuration with its eigenvalues.
+
+Section~\ref{sec:schedules} collects facts about schedules. Section~\ref{sec:spectrum} computes the spectrum of the
+graph on groups. Section~\ref{sec:linegraphs} states the theorem of Cameron, Goethals, Seidel and Shult in the form we
+use, following~\cite[Section~8.4]{BH}. Section~\ref{sec:equiv} proves Theorem~\ref{thm:equiv}, and Section~\ref{sec:det} proves Theorem~\ref{thm:det},
+Corollary~\ref{cor:list} and Theorem~\ref{thm:main}. The symbols are listed in Appendix~\ref{app:symbols}.
+
+\section{Schedules}\label{sec:schedules}
+
+Let $V$ be a finite set of \emph{players} and let $m\ge1$ and $p\ge2$ be integers. A \emph{schedule} with $m$ rounds and
+groups of size $p$ on $V$ is a list of $m$ partitions of $V$, the \emph{rounds}, into sets of size $p$, the
+\emph{groups}, such that two distinct players lie in a common group in at most one round. Thus $W(g,p)$ is the largest
+$m$ for which a schedule with $m$ rounds and groups of size $p$ exists on $gp$ players. Deleting rounds from a schedule
+leaves a schedule.
+
+In Sections~\ref{sec:schedules}--\ref{sec:equiv}, $q\ge3$ is an integer, so that groups of size $q-1$ have at
+least two players, and we put
+\[
+u=q(q-1),\qquad w=q(q+1).
+\]
+A \emph{$(q+1)$-schedule} is a schedule with $q+1$ rounds and groups of size $q-1$ on a set of $u$ players. Each of its
+rounds has $q$ groups, so it has $w$ groups in total.
+
+\begin{lemma}\label{lem:upper}
+Let $q\ge4$. Then $E(q,q-1)=q+1$, so $W(q,q-1)\le q+1$.
+\end{lemma}
+
+\begin{proof}
+We have $q(q-1)-1=(q-2)(q+1)+1$. Since $q-2\ge2$, the floor of $(q(q-1)-1)/(q-2)$ is $q+1$. Apply~\eqref{eq:E} with
+$g=q$ and $p=q-1$.
+\end{proof}
+
+\begin{lemma}\label{lem:affine}
+Let $q\ge3$ be a prime power. Then $W(q,q-1)\ge q$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathbb F_q$ be the field with $q$ elements, and fix a subset $X\subseteq\mathbb F_q$ with $q-1$ elements. The
+players are the $q(q-1)$ pairs $(x,y)$ with $x\in X$ and $y\in\mathbb F_q$. For each $a\in\mathbb F_q$ there is one round.
+Its groups are the $q$ sets $\{(x,y):y-ax=c\}$ with $c\in\mathbb F_q$. Each such set contains exactly one player for each
+$x\in X$, so it has $q-1$ players, and the $q$ sets partition the players. Take two distinct players $(x_1,y_1)$ and
+$(x_2,y_2)$. If $x_1=x_2$, then $y_1\neq y_2$, so $y_1-ax_1\neq y_2-ax_2$ for every $a$, and the two players never share
+a group. If $x_1\neq x_2$, they share a group in round $a$ exactly when $y_1-ax_1=y_2-ax_2$, that is, when
+$a=(y_1-y_2)/(x_1-x_2)$. This happens for exactly one value of $a$. So no pair of players shares a group twice, and the $q$ rounds form a schedule.
+\end{proof}
+
+This is the standard resolvable transversal design $\mathrm{RTD}(q-1,q)$ in the sense of~\cite[Definition~10]{MVAarx}:
+its groups are the $q-1$ sets $\{x\}\times\mathbb F_q$, and two players lie in a common group of the design or in a
+common block, but not both. For $q=7$ and $X=\{0,1,\dots,5\}$ it gives seven rounds on $42$ players in seven groups of
+six. This is the solution $\mathrm{RTD}(6,7)$ listed in~\cite[Table~B6]{MVAarx}.
+
+\begin{lemma}\label{lem:matching}
+In a $(q+1)$-schedule each player $x$ shares a group with exactly $u-2$ other players. So there is exactly one player
+$x'\neq x$ that never shares a group with $x$. The map $x\mapsto x'$ is an involution without fixed points.
+\end{lemma}
+
+\begin{proof}
+In each round $x$ lies in exactly one group, which contains $q-2$ other players. Over $q+1$ rounds this gives
+$(q+1)(q-2)=u-2$ players, and they are distinct because no pair shares a group twice. Besides $x$ there are $u-1$
+players, so exactly one of them, $x'$, never shares a group with $x$. The relation ``never share a group'' is symmetric,
+so $(x')'=x$.
+\end{proof}
+
+\begin{remark}\label{rem:rgdd}
+Following~\cite[Definition~7]{MVAarx}, a \emph{$k$-GDD of type $g^\nu$} is a set of points with a partition into $\nu$
+sets of size $g$, called its groups (a different use of the word from the groups of a schedule), and a family of
+$k$-subsets, called blocks, such that every pair of distinct points lies in exactly one group or exactly one block, but
+not both. It is \emph{resolvable} if the blocks can be partitioned into parallel classes, each a partition of the
+points. Lemma~\ref{lem:matching} shows that a $(q+1)$-schedule, with the pairs $\{x,x'\}$ as groups and the groups of
+the schedule as blocks, is a resolvable $(q-1)$-GDD of type $2^{u/2}$. Conversely, in a resolvable $(q-1)$-GDD of type
+$2^{u/2}$ each point lies in blocks with all $u-2$ points outside its group, $q-2$ of them per block, so it lies in
+$(u-2)/(q-2)=q+1$ blocks. Hence there are $q+1$ parallel classes, and they form a $(q+1)$-schedule.
+\end{remark}
+
+\section{The graph on groups}\label{sec:spectrum}
+
+In this section we fix $q\ge3$ and a $(q+1)$-schedule on a set $V$ of $u$ players. We call its rounds
+$R_1,\dots,R_{q+1}$, and we write $\mathcal B$ for the set of its $w$ groups. All vectors are real. We write $I$ for an
+identity matrix, $J$ for an all-ones matrix and $\mathbf 1$ for an all-ones vector; their sizes are clear from context.
+
+Let $N$ be the $u\times w$ incidence matrix of players and groups: $N_{x,B}=1$ if $x\in B$ and $N_{x,B}=0$ otherwise. Let
+$P$ be the $u\times u$ permutation matrix of the involution $x\mapsto x'$ of Lemma~\ref{lem:matching}. So $P$ is
+symmetric and $P^2=I$.
+
+\begin{lemma}\label{lem:NNt}
+$NN^\top=qI+J-P$. Its eigenvalues are $q^2-1$ with multiplicity $1$, $q-1$ with multiplicity $u/2-1$, and $q+1$ with
+multiplicity $u/2$. In particular $NN^\top$ is nonsingular, and $N$ has rank $u$.
+\end{lemma}
+
+\begin{proof}
+The entry $(NN^\top)_{x,y}$ is the number of groups containing both $x$ and $y$. For $x=y$ it is $q+1$, one group per
+round. For $y\neq x$ it is $1$ if $x$ and $y$ share a group and $0$ otherwise, that is, $0$ exactly when $y=x'$. Hence
+$NN^\top=(q+1)I+(J-I-P)=qI+J-P$.
+
+The matrices $J$ and $P$ commute, since $PJ=JP=J$. The players fall into $u/2$ pairs $\{x,x'\}$. Consider three
+subspaces. The first is spanned by $\mathbf 1$; there $J$ acts as $u$ and $P$ as $1$, so $NN^\top$ acts as
+$q+u-1=q^2-1$. The second consists of the vectors $z$ with $z_x=z_{x'}$ for all $x$ and $\sum_xz_x=0$. It has dimension
+$u/2-1$, and there $J=0$ and $P=I$, so $NN^\top$ acts as $q-1$. The third consists of the vectors $z$ with $z_{x'}=-z_x$
+for all $x$. It has dimension $u/2$; its vectors have sum zero, so $J=0$ and $P=-I$ there, and $NN^\top$ acts as $q+1$.
+The three subspaces are mutually orthogonal and their dimensions add up to $u$. This gives the eigenvalues. They are all
+positive, so $NN^\top$ is nonsingular. Hence $u=\operatorname{rank}NN^\top\le\operatorname{rank}N\le u$.
+\end{proof}
+
+\begin{lemma}\label{lem:disjoint}
+Two groups of different rounds share at most one player. Let $B$ be a group of round $R_i$ and let $j\neq i$. Then
+exactly one group of $R_j$ is disjoint from $B$, and each of the other $q-1$ groups of $R_j$ meets $B$ in exactly one
+player.
+\end{lemma}
+
+\begin{proof}
+Two players in two groups of different rounds would share a group twice. So two groups of different rounds share at most
+one player. In particular the $q-1$ players of $B$ lie in $q-1$ distinct groups of $R_j$. The round $R_j$ has $q$
+groups, so exactly one of them misses $B$, and the others meet $B$ in one player each.
+\end{proof}
+
+Let $\Gamma$ be the graph with vertex set $\mathcal B$ in which two groups are adjacent if they lie in different rounds
+and are disjoint. Let $A$ be its $w\times w$ adjacency matrix. By Lemma~\ref{lem:disjoint}, each group has exactly one
+neighbour in each of the other $q$ rounds. So $\Gamma$ is $q$-regular. Let $K$ be the $w\times w$ matrix with $K_{B,C}=1$
+if $B$ and $C$ lie in the same round (including $B=C$) and $K_{B,C}=0$ otherwise.
+
+\begin{lemma}\label{lem:NtN}
+$N^\top N=(q-1)I+J-K-A$.
+\end{lemma}
+
+\begin{proof}
+The entry $(N^\top N)_{B,C}$ is $|B\cap C|$. For $B=C$ it is $q-1$. For distinct groups of the same round it is $0$. For
+groups of different rounds it is $1$, unless they are disjoint, where it is $0$ (Lemma~\ref{lem:disjoint}). The right
+side has the same entries: $q-1+1-1-0$ on the diagonal, $0+1-1-0$ for distinct groups of one round, and $0+1-0-A_{B,C}$
+for groups of different rounds.
+\end{proof}
+
+Let $U_0$ be the space of vectors on $\mathcal B$ that are constant on each round. It has dimension $q+1$. We write a
+vector of $U_0$ as $\xi=(\xi_1,\dots,\xi_{q+1})$, where $\xi_j$ is its value on the groups of $R_j$. Let $U_0^\perp$ be
+its orthogonal complement, the vectors whose sum over each round is zero.
+
+\begin{proposition}\label{prop:spectrum}
+The eigenvalues of $A$ are
+\[
+q,\quad q-1,\quad 0,\quad -1,\quad -2\qquad\text{with multiplicities}\qquad 1,\quad q,\quad u/2-1,\quad q,\quad u/2.
+\]
+The graph $\Gamma$ is connected, and its least eigenvalue is $-2$, with multiplicity $u/2$.
+\end{proposition}
+
+\begin{proof}
+\emph{The space $U_0$.} Let $\xi\in U_0$ and let $B$ be a group of $R_i$. The neighbours of $B$ are one group in each
+round $R_j$ with $j\neq i$, so $(A\xi)_B=\sum_{j\neq i}\xi_j$. Thus $A$ maps $U_0$ into itself and acts there as $J-I$
+on the coordinates $\xi$, which is the adjacency matrix of the complete graph on $q+1$ vertices. Its eigenvalues are $q$
+on $\xi=\mathbf 1$ and $-1$ on the $q$-dimensional space $\sum_j\xi_j=0$.
+
+Next, $(N^\top N\xi)_B=\sum_C|B\cap C|\,\xi_C=\sum_{y\in B}\sum_{C\ni y}\xi_C$. Each player $y$ lies in exactly one group
+of each round, so the inner sum is $\sum_j\xi_j$, and $(N^\top N\xi)_B=(q-1)\sum_j\xi_j$. So $N^\top N$ maps $U_0$
+into itself, with eigenvalue $(q-1)(q+1)=q^2-1$ on $\xi=\mathbf 1$ and eigenvalue $0$ on the $q$-dimensional space
+$\sum_j\xi_j=0$.
+
+\emph{The space $U_0^\perp$.} The matrices $A$ and $N^\top N$ are symmetric and map $U_0$ into itself. So they also map
+$U_0^\perp$ into itself: if $y\in U_0^\perp$ and $z\in U_0$, then $\langle Ay,z\rangle=\langle y,Az\rangle=0$, and the
+same holds for $N^\top N$. For $y\in U_0^\perp$ we have $Jy=0$ and $Ky=0$, since the sum of $y$ over every round is
+zero. By Lemma~\ref{lem:NtN},
+\begin{equation}\label{eq:Aperp}
+Ay=(q-1)y-N^\top Ny\qquad(y\in U_0^\perp).
+\end{equation}
+
+\emph{The spectrum of $N^\top N$.} The matrices $NN^\top$ and $N^\top N$ have the same nonzero eigenvalues with the same
+multiplicities. Indeed, if $NN^\top z=\lambda z$ with $\lambda\neq0$ and $z\neq0$, then $N^\top z\neq0$ and $N^\top
+N(N^\top z)=\lambda N^\top z$, and $z\mapsto N^\top z$ is injective on the $\lambda$-eigenspace; the same holds with the
+roles exchanged. By Lemma~\ref{lem:NNt}, the eigenvalues of $N^\top N$ are therefore $q^2-1$, $q-1$, $q+1$ with
+multiplicities $1$, $u/2-1$, $u/2$, and $0$ with multiplicity $w-u=2q$. The spectrum of $N^\top N$ is the union, with
+multiplicities, of its spectra on $U_0$ and on $U_0^\perp$. On $U_0$ it has $q^2-1$ once and $0$ with multiplicity $q$.
+So on $U_0^\perp$ it has $q-1$, $q+1$ and $0$ with multiplicities $u/2-1$, $u/2$ and $q$.
+
+\emph{The spectrum of $A$.} By~\eqref{eq:Aperp}, on $U_0^\perp$ the eigenvalues of $A$ are $(q-1)-(q-1)=0$,
+$(q-1)-(q+1)=-2$ and $(q-1)-0=q-1$, with multiplicities $u/2-1$, $u/2$ and $q$. Together with $q$ and $-1$ on $U_0$ this
+gives the stated list. The multiplicities add up to $u+2q=w$.
+
+\emph{Connectedness.} The graph $\Gamma$ is $q$-regular. Let $y$ satisfy $Ay=qy$, and let $B$ be a group at which $y$
+attains its maximum over a connected component of $\Gamma$. Then $y_B=\frac1q\sum_{C\sim B}y_C$ is an average of $q$
+values that are at most $y_B$, so all of them equal $y_B$. Repeating this along paths shows that $y$ is constant on each
+component. Conversely, vectors constant on each component satisfy $Ay=qy$. So the multiplicity of the eigenvalue $q$ is
+the number of components. It is $1$, since $q-1<q$, so $\Gamma$ is connected. Finally, $-2$ is the least of the values
+$q,q-1,0,-1,-2$, and it has multiplicity $u/2$.
+\end{proof}
+
+\section{Line graphs and the theorem of Cameron, Goethals, Seidel and Shult}\label{sec:linegraphs}
+
+All graphs are finite, simple and undirected. The \emph{line graph} $L(H)$ of a graph $H$ has the edges of $H$ as
+vertices, two edges being adjacent if they share a vertex. The \emph{cocktail party graph} $CP(m)$, for an integer $m\ge1$,
+is the complete graph on $2m$ vertices with a perfect matching removed. So it is $(2m-2)$-regular.
+
+Let $H$ be a graph with vertices $1,\dots,n$, and let $a_1,\dots,a_n\ge0$ be integers. The \emph{generalized line
+graph} $L(H;a_1,\dots,a_n)$ is defined as follows. At each vertex $i$ of $H$, attach $a_i$ \emph{petals}. A petal at $i$
+is a new vertex joined to $i$ by two parallel edges. Call the resulting multigraph $\hat H$. The vertices of
+$L(H;a_1,\dots,a_n)$ are the edges of $\hat H$, and two of them are adjacent if they share exactly one vertex of
+$\hat H$. Thus the two edges of one petal are not adjacent, two edges of different petals at $i$ are adjacent, an edge
+of a petal at $i$ is adjacent to every edge of $H$ at $i$, and two edges of $H$ are adjacent as in $L(H)$. If all $a_i$
+are zero, this is $L(H)$.
+
+For a graph $G$ we call the eigenvalues of its adjacency matrix the eigenvalues of $G$. The root system $E_8$ is the set
+of $240$ vectors of squared length $2$ in the $E_8$ lattice in $\mathbb R^8$. A graph $G$ is \emph{represented in $E_8$}
+if there are vectors $e_x\in E_8$, one for each vertex $x$ of $G$, whose Gram matrix $(\langle e_x,e_y\rangle)$ equals
+$A_G+2I$, where $A_G$ is the adjacency matrix of $G$.
+
+\begin{theorem}[{Cameron, Goethals, Seidel and Shult; \cite[Theorem~8.4.1(i),(iii)]{BH}, see also~\cite{CGSS}}]\label{thm:cgss}
+Let $G$ be a connected graph whose least eigenvalue is at least $-2$. Then $G$ is a generalized line graph, or $G$ is
+represented in the root system $E_8$. A graph represented in $E_8$ has at most $36$ vertices.
+\end{theorem}
+
+The bound $36$ in~\cite[Theorem~8.4.1(iii)]{BH} comes from the linear independence of the $|G|$ matrices
+$e_xe_x^\top$ in the $36$-dimensional space of symmetric $8\times8$ matrices. In~\cite{BH} the notion of a
+generalized line graph is read off from the proof of part~(i), and it agrees with the definition above. There the
+vertices of $G$ correspond to roots $\pm\varepsilon_i\pm\varepsilon_j$ of $\mathbb Z^{m+1}$, where
+$\varepsilon_1,\dots,\varepsilon_{m+1}$ is the standard basis, with pairwise inner products $0$ or $1$. After a choice
+of signs, the roots $\varepsilon_i+\varepsilon_j$ with $i,j$ in a certain index set $I_+$ form a line graph, and for
+each $i\in I_+$ the roots $\varepsilon_i\pm\varepsilon_j$ with $j\notin I_+$ and $\varphi(j)=i$ form a cocktail party
+graph, for a map $\varphi$ from the indices outside $I_+$ into $I_+$~\cite[proof of Theorem~8.4.1(i)]{BH}. Because the
+inner products are nonnegative, every root has one of these two forms: no root has both indices outside $I_+$, and a
+root containing $\varepsilon_j$ with $j\notin I_+$ is $\varepsilon_{\varphi(j)}\pm\varepsilon_j$. Let $H$ have vertex set
+$I_+$ and an edge $ij$ for each root $\varepsilon_i+\varepsilon_j$ with $i,j\in I_+$. Attach a petal at $i$ with new
+vertex $j$ for each $j\notin I_+$ with $\varphi(j)=i$, and let its two edges correspond to the roots $\varepsilon_i+\varepsilon_j$ and $\varepsilon_i-\varepsilon_j$. Two
+of these roots have inner product $1$ exactly when the corresponding edges of $\hat H$ share exactly one vertex, and
+$0$ otherwise; for example $\langle\varepsilon_i+\varepsilon_j,\varepsilon_i-\varepsilon_j\rangle=0$ for the two edges of one petal. So the graph is
+$L(H;a_1,\dots)$, with $a_i$ the number of $j$ with $\varphi(j)=i$.
+
+We use Theorem~\ref{thm:cgss} only in the following form: a connected graph with least eigenvalue at least $-2$ and more
+than $36$ vertices is a generalized line graph. We do not use the valency bound $28$ of~\cite[Theorem~8.4.1(iii)]{BH}.
+For regular graphs we use the following lemma, which is~\cite[Theorem~8.4.1(ii)]{BH}. We include a proof for the
+definition above.
+
+\begin{lemma}\label{lem:reggl}
+Let $G$ be a connected regular generalized line graph with at least one vertex. Then $G$ is isomorphic to $CP(m)$ for
+some $m\ge2$, or to $L(H)$ for a connected graph $H$ without isolated vertices.
+\end{lemma}
+
+\begin{proof}
+Write $G=L(H;a_1,\dots,a_n)$ and let $d(i)$ be the degree of $i$ in $H$. An edge of a petal at $i$ is adjacent to the
+$d(i)$ edges of $H$ at $i$ and to the $2a_i-2$ edges of the other petals at $i$. So its degree in $G$ is
+$d(i)+2a_i-2$. An edge $ij$ of $H$ is adjacent to $d(i)-1$ further edges of $H$ at $i$, to $d(j)-1$ further edges of
+$H$ at $j$, and to the $2a_i+2a_j$ edges of petals at $i$ and $j$. So its degree is $d(i)+d(j)-2+2a_i+2a_j$.
+
+Suppose that $a_i\ge1$ and that $i$ has a neighbour $j$ in $H$. Since $G$ is regular, $d(i)+2a_i-2=d(i)+d(j)-2+2a_i+2a_j$,
+so $d(j)+2a_j=0$. This is impossible, since $d(j)\ge1$. Hence every vertex $i$ with $a_i\ge1$ is isolated in $H$. For
+such $i$, the $2a_i$ edges of the petals at $i$ are adjacent only to one another, and they form a copy of $CP(a_i)$. This
+copy is a union of components of $G$. Since $G$ is connected, either $G\cong CP(a_i)$, or every $a_i$ is zero and
+$G=L(H)$. In the first case $a_i\ge2$, because $CP(1)$ consists of two non-adjacent vertices and is not connected. In the second case delete the isolated vertices of $H$; this does not change $L(H)$. Two edges in different
+components of $H$ would lie in different components of $L(H)$, so $H$ is connected.
+\end{proof}
+
+\begin{lemma}\label{lem:rank}
+Let $H$ be a graph with $n$ vertices and $w'$ edges, and let $T$ be its $n\times w'$ vertex-edge incidence matrix, with
+$T_{x,e}=1$ if $x\in e$ and $T_{x,e}=0$ otherwise. Then $T^\top T=A_{L(H)}+2I$. Hence $n\ge w'-\mu$, where $\mu$ is the
+multiplicity of the eigenvalue $-2$ of $L(H)$.
+\end{lemma}
+
+\begin{proof}
+The entry $(T^\top T)_{e,f}$ is the number of vertices shared by the edges $e$ and $f$. This is $2$ if $e=f$, $1$ if
+$e\neq f$ are adjacent in $L(H)$, and $0$ otherwise, because two distinct edges of a simple graph share at most one
+vertex. So $T^\top T=A_{L(H)}+2I$. Its rank is $w'-\mu$, and it is at most the rank of $T$, which is at most $n$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:equiv}}\label{sec:equiv}
+
+\subsection{A second family of partitions}
+
+\begin{proposition}\label{prop:classes}
+Let $q\ge6$ and fix a $(q+1)$-schedule, with the notation of Section~\ref{sec:spectrum}. Then the set $\mathcal B$ of
+groups splits into $q+1$ classes $\mathcal C_1,\dots,\mathcal C_{q+1}$ with the following properties. Each class consists
+of $q$ pairwise disjoint groups, which together contain every player. No class contains two groups of the same round.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:spectrum}, $\Gamma$ is connected with least eigenvalue $-2$. It has $w=q(q+1)\ge42>36$
+vertices. By Theorem~\ref{thm:cgss}, $\Gamma$ is a generalized line graph, since a graph represented in $E_8$ has at
+most $36$ vertices. It is $q$-regular, so by
+Lemma~\ref{lem:reggl} it is isomorphic to $CP(w/2)$ or to $L(H)$ for a connected graph $H$ without isolated vertices.
+The graph $CP(w/2)$ has degree $w-2=q^2+q-2$, which is larger than $q$. Hence $\Gamma\cong L(H)$. We identify each group
+with the corresponding edge of $H$. So $H$ has $w$ edges and $L(H)$ has the spectrum of Proposition~\ref{prop:spectrum}.
+Let $n$ be the number of vertices of $H$, and $d(x)$ the degree of a vertex $x$ of $H$.
+
+\emph{Step 1: degrees along edges.} An edge $xy$ of $H$ is adjacent in $L(H)$ to $d(x)-1$ edges at $x$ and $d(y)-1$
+edges at $y$, so its degree is $d(x)+d(y)-2$. Since $\Gamma$ is $q$-regular, $d(x)+d(y)=q+2$ for every edge $xy$. Fix a
+vertex and let $d$ be its degree. Its neighbours have degree $q+2-d$, their neighbours have degree $d$, and so on. Since
+$H$ is connected, every vertex has degree $d$ or $q+2-d$, and every edge joins a vertex of degree $d$ to one of degree
+$q+2-d$. (The two values coincide if $q$ is even and $d=(q+2)/2$.)
+
+\emph{Step 2: no leaves.} Suppose a vertex $y$ has degree $1$, and let $x$ be its neighbour. Then $d(x)=q+1$, and every
+neighbour of $x$ has degree $q+2-(q+1)=1$. So $x$ and its neighbours form a component of $H$, a star with $q+1$ edges.
+Since $H$ is connected, $H$ is this star and has $q+1$ edges. But $H$ has $w=q(q+1)>q+1$ edges. Hence every vertex has
+degree at least $2$. By Step~1 every degree is then at most $q$, so $2\le d\le q$.
+
+\emph{Step 3: a lower bound for $n$.} By Proposition~\ref{prop:spectrum}, the eigenvalue $-2$ of $L(H)$ has multiplicity
+$u/2$. By Lemma~\ref{lem:rank},
+\[
+n\ge w-\frac u2=q(q+1)-\frac{q(q-1)}2=\frac{q(q+3)}2.
+\]
+
+\emph{Step 4: counting vertices.} Each vertex $x$ lies on $d(x)$ edges. So
+\[
+n=\sum_x1=\sum_x\sum_{e\ni x}\frac1{d(x)}=\sum_{xy\in E(H)}\Bigl(\frac1{d(x)}+\frac1{d(y)}\Bigr)
+=w\Bigl(\frac1d+\frac1{q+2-d}\Bigr),
+\]
+where $E(H)$ is the edge set of $H$ and the last step uses Step~1. Suppose that $3\le d\le q-1$. The function
+$f(t)=1/t+1/(q+2-t)$ is convex on $[3,q-1]$ and symmetric about $(q+2)/2$. So its maximum on $[3,q-1]$ is
+$f(3)=f(q-1)=1/3+1/(q-1)$. Hence
+\[
+n\le q(q+1)\Bigl(\frac13+\frac1{q-1}\Bigr)=\frac{q(q+1)(q+2)}{3(q-1)}.
+\]
+This is smaller than $q(q+3)/2$. Indeed, after multiplying by $6(q-1)/q>0$ the inequality becomes
+$2(q+1)(q+2)<3(q-1)(q+3)$, that is, $2q^2+6q+4<3q^2+6q-9$, that is, $q^2>13$, which holds for $q\ge4$. This contradicts
+Step~3. So $d\notin[3,q-1]$, and by Step~2, $d=2$ or $d=q$. In both cases the degrees of $H$ are $2$ and $q$, and since
+$q\ne2$ every edge has exactly one end of degree $q$.
+
+\emph{Step 5: the classes.} Let $Y$ be the set of vertices of degree $q$. Every edge has exactly one end in $Y$, so
+$q|Y|=w$ and $|Y|=q+1$. Number the vertices of $Y$ as $y_1,\dots,y_{q+1}$, and let $\mathcal C_j$ be the set of groups
+corresponding to the $q$ edges at $y_j$. These classes partition $\mathcal B$. Two edges at $y_j$ share the vertex
+$y_j$, so the corresponding groups are adjacent in $\Gamma$. By the definition of $\Gamma$, they lie in different rounds
+and are disjoint. So $\mathcal C_j$ consists of $q$ pairwise disjoint groups of size $q-1$, from $q$ different rounds.
+They contain $q(q-1)=u$ players, which are all the players.
+\end{proof}
+
+\subsection{From a schedule to a configuration}
+
+\begin{proposition}\label{prop:forward}
+Let $q\ge6$. If a $(q+1)$-schedule exists, then a symmetric configuration $((q^2+q+2)_{q+1})$ exists.
+\end{proposition}
+
+\begin{proof}
+Fix a $(q+1)$-schedule on $V$ with rounds $R_1,\dots,R_{q+1}$, and take the classes $\mathcal C_1,\dots,\mathcal C_{q+1}$
+of Proposition~\ref{prop:classes}. Take $2(q+1)$ new points $r_1,\dots,r_{q+1}$ and $c_1,\dots,c_{q+1}$. The points of
+the configuration are the players and the new points. There are $u+2q+2=q^2+q+2$ of them. The lines are of two kinds.
+For each group $B$, lying in round $R_i$ and in class $\mathcal C_j$, there is the line $B\cup\{r_i,c_j\}$. In addition
+there are the two lines $\ell_R=\{r_1,\dots,r_{q+1}\}$ and $\ell_C=\{c_1,\dots,c_{q+1}\}$. There are $w+2=q^2+q+2$
+lines, and each has $q+1$ points.
+
+Each point lies on $q+1$ lines. A player lies in one group of each round, so on $q+1$ lines. The point $r_i$ lies on the
+lines of the $q$ groups of $R_i$ and on $\ell_R$. The point $c_j$ lies on the lines of the $q$ groups of $\mathcal C_j$
+and on $\ell_C$.
+
+Two distinct points lie on at most one common line. We check each kind of pair.
+\begin{itemize}
+\item Two players lie together in at most one group, and not on $\ell_R$ or $\ell_C$.
+\item A player $x$ and $r_i$ lie together exactly on the line of the group of $R_i$ containing $x$.
+\item A player $x$ and $c_j$ lie together exactly on the line of the group of $\mathcal C_j$ containing $x$; it is
+unique because the groups of $\mathcal C_j$ are disjoint and cover all players.
+\item Two points $r_i\neq r_{i'}$ lie together only on $\ell_R$, since no group lies in two rounds. Likewise two points
+$c_j\neq c_{j'}$ lie together only on $\ell_C$, since the classes partition $\mathcal B$.
+\item The points $r_i$ and $c_j$ lie together on the lines of the groups that lie in $R_i$ and in $\mathcal C_j$. There
+is at most one such group, since $\mathcal C_j$ contains at most one group of each round.
+\end{itemize}
+So the points and lines form a symmetric configuration $((q^2+q+2)_{q+1})$.
+\end{proof}
+
+\subsection{From a configuration to a schedule}
+
+\begin{proposition}\label{prop:converse}
+Let $q\ge3$. If a symmetric configuration $((q^2+q+2)_{q+1})$ exists, then a $(q+1)$-schedule exists.
+\end{proposition}
+
+\begin{proof}
+Put $v=q^2+q+2$, and fix a configuration $(v_{q+1})$.
+
+\emph{Each line has exactly one disjoint line.} Let $\ell$ be a line. Each of its $q+1$ points lies on $q$ lines other
+than $\ell$. These $(q+1)q$ lines are distinct: a line other than $\ell$ through two points of $\ell$ would share two
+points with $\ell$, and two points lie on at most one common line. So $\ell$ meets exactly $q(q+1)=v-2$ other lines,
+and exactly one line $\ell^*\neq\ell$ is disjoint from $\ell$. The relation is symmetric, so $(\ell^*)^*=\ell$.
+
+\emph{Deleting two disjoint lines.} Fix a line $\ell_1$ and put $\ell_2=\ell_1^*$. Let $V$ be the set of points on
+neither of them. Since $\ell_1$ and $\ell_2$ are disjoint, $|V|=v-2(q+1)=q(q-1)=u$. Let $\ell$ be a line other than
+$\ell_1,\ell_2$. Then $\ell$ is not disjoint from $\ell_1$, since $\ell_1^*=\ell_2$, and it meets $\ell_1$ in at most one
+point. So it meets $\ell_1$ in exactly one point. Likewise it meets $\ell_2$ in exactly one point. Hence $\ell\cap V$ has
+$q+1-2=q-1$ points.
+
+\emph{The rounds.} For a point $a$ of $\ell_1$, let $\Lambda_a$ be the set of the $q$ lines through $a$ other than
+$\ell_1$. None of them is $\ell_2$, since $a\notin\ell_2$. Two lines of $\Lambda_a$ share the point $a$ and so share no
+other point. Hence the $q$ sets $\ell\cap V$, $\ell\in\Lambda_a$, are pairwise disjoint subsets of $V$ of size $q-1$. Together
+they contain $q(q-1)=|V|$ points, so they partition $V$. This partition is the round of $a$. There are $q+1$ rounds, one
+for each point of $\ell_1$. Every line other than $\ell_1,\ell_2$ lies in exactly one $\Lambda_a$, namely for the point
+$a$ where it meets $\ell_1$. Two players lie on at most one common line, so they share a group in at most one round.
+This is a $(q+1)$-schedule on $V$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equiv}]
+The ``only if'' part is Proposition~\ref{prop:forward}, and the ``if'' part, for every $q\ge3$, is
+Proposition~\ref{prop:converse}.
+\end{proof}
+
+\section{The determinant condition}\label{sec:det}
+
+Theorem~\ref{thm:det} is a case of the classical determinant conditions for symmetric group divisible designs
+(Remark~\ref{rem:sgdd}). We include the short proof.
+
+\begin{proof}[Proof of Theorem~\ref{thm:det}]
+Put $v=q^2+q+2$ and $s=v/2$; note that $q^2+q$ is even, so $s$ is an integer. Let $M$ be the $v\times v$ incidence
+matrix of points and lines of the configuration: $M_{x,\ell}=1$ if $x\in\ell$ and $M_{x,\ell}=0$ otherwise.
+
+\emph{Each point has one non-collinear point.} A point $x$ lies on $q+1$ lines, each with $q$ points other than $x$.
+These $q(q+1)=v-2$ points are distinct, since two points lie on at most one common line. So exactly one point
+$x^*\neq x$ lies on no line with $x$. The relation is symmetric, so $x\mapsto x^*$ is an involution without fixed points.
+Let $P'$ be its permutation matrix.
+
+\emph{The Gram matrix.} The entry $(MM^\top)_{x,y}$ is the number of lines through $x$ and $y$. It is $q+1$ for $x=y$, $0$
+for $y=x^*$ and $1$ otherwise. So $MM^\top=qI+J-P'$. As in the proof of Lemma~\ref{lem:NNt}, its eigenvalues are
+$q+v-1=(q+1)^2$ on $\mathbf 1$, $q-1$ on the vectors that are constant on the $s$ pairs $\{x,x^*\}$ and have sum zero
+(dimension $s-1$), and $q+1$ on the vectors with $z_{x^*}=-z_x$ (dimension $s$). Hence
+\[
+(\det M)^2=\det(MM^\top)=(q+1)^2(q-1)^{s-1}(q+1)^s=(q+1)^{s+2}(q-1)^{s-1}.
+\]
+
+\emph{The square condition.} The number $\det M$ is an integer. If $s$ is odd, write
+$Z=(q+1)^{(s+1)/2}(q-1)^{(s-1)/2}$. Then $(\det M)^2=(q+1)Z^2$, and $Z\neq0$ since $q\ge2$. So $q+1=(\det M/Z)^2$ is the
+square of a rational number. A positive integer that is the square of a rational number is the square of an integer.
+So $q+1$ is a perfect square. If $s$ is even, write $Z=(q+1)^{(s+2)/2}(q-1)^{(s-2)/2}$. Then $(\det M)^2=(q-1)Z^2$, and in
+the same way $q-1$ is a perfect square.
+
+\emph{The equivalent form.} We have $s=q(q+1)/2+1$. The number $q(q+1)/2$ is even exactly when $4$ divides $q(q+1)$.
+Exactly one of $q$ and $q+1$ is even, so this happens exactly when $4$ divides $q$ or $q+1$, that is, when
+$q\equiv0$ or $3\pmod4$. So $s$ is odd exactly when $q\equiv0$ or $3\pmod4$. Clearly the condition
+of the theorem implies that $q-1$ or $q+1$ is a perfect square. Conversely, squares are $0$ or $1$ modulo $4$. If
+$q+1=h^2$ for an integer $h$, then $q\equiv3$ or $0\pmod4$, so $s$ is odd, and the condition asks that $q+1$ be a square,
+which holds. If $q-1=h^2$, then $q\equiv1$ or $2\pmod4$, so $s$ is even, and the condition asks that $q-1$ be a
+square, which holds.
+\end{proof}
+
+\begin{remark}\label{rem:sgdd}
+In a configuration $((q^2+q+2)_{q+1})$, two distinct points $x,y$ lie on exactly one common line if $y\neq x^*$, and on
+none if $y=x^*$. So the pairs $\{x,x^*\}$ as groups and the lines as blocks form a $(q+1)$-GDD of type $2^s$ in the sense
+of Remark~\ref{rem:rgdd}. Conversely, take any $(q+1)$-GDD of type $2^s$, so with $v=2s=q^2+q+2$ points. Each point
+lies in blocks with the $v-2$ points outside its group, $q$ of them per block. So it lies in $(v-2)/q=q+1$ blocks.
+Counting incidences, there are $v(q+1)/(q+1)=v$ blocks, and the design is a configuration $(v_{q+1})$. In this language $MM^\top=qI+J-P'$ says
+that two points of one group lie in $0$ common blocks and two points of different groups in $1$.
+\end{remark}
+
+\begin{remark}\label{rem:hasse}
+Since $M$ is a rational invertible matrix, $MM^\top=M I M^\top$ is congruent over $\mathbb Q$ to the identity form
+$I_v$. This can in principle give conditions beyond the determinant. In the orthogonal eigenbasis used above
+(the vector $\mathbf 1$, the $s$ vectors with entry $1$ at $x$, entry $-1$ at $x^*$ and $0$ elsewhere, and, for $i=1,\dots,s-1$, the sum of the indicator vectors of
+the first $i$ pairs minus $i$ times that of the $(i+1)$-st pair) the form $MM^\top$ is diagonal, with entries
+$v(q+1)^2$ once, $2(q+1)$ ($s$ times) and $2(q-1)i(i+1)$ for $i=1,\dots,s-1$. For the values $q\le60$ not excluded by
+Theorem~\ref{thm:det}, namely $2,3,5,8,10,15,17,24,26,35,37,48,50$, this diagonal form has square discriminant and the
+same Hasse invariant as $I_v$ at every prime, by the script \texttt{hasse\_check.py}; both forms have dimension $v$
+and are positive definite, so their signatures also agree. So in this range rational
+congruence excludes no further value of $q$.
+\end{remark}
+
+Table~\ref{tab:small} lists the condition for $6\le q\le20$.
+
+\begin{table}[ht]
+\caption{The condition of Theorem~\ref{thm:det} for $6\le q\le20$. The last column says whether the required number is a
+perfect square; when it is not, $q+1$ rounds on $q(q-1)$ players in groups of $q-1$ are impossible (by
+Theorems~\ref{thm:equiv} and~\ref{thm:det}, which apply since $q\ge6$).}\label{tab:small}
+\begin{tabular}{rrrlll}
+\toprule
+$q$ & $q\bmod4$ & $s$ & parity of $s$ & required square & square?\\
+\midrule
+6 & 2 & 22 & even & $q-1=5$ & no \\
+7 & 3 & 29 & odd & $q+1=8$ & no \\
+8 & 0 & 37 & odd & $q+1=9$ & yes \\
+9 & 1 & 46 & even & $q-1=8$ & no \\
+10 & 2 & 56 & even & $q-1=9$ & yes \\
+11 & 3 & 67 & odd & $q+1=12$ & no \\
+12 & 0 & 79 & odd & $q+1=13$ & no \\
+13 & 1 & 92 & even & $q-1=12$ & no \\
+14 & 2 & 106 & even & $q-1=13$ & no \\
+15 & 3 & 121 & odd & $q+1=16$ & yes \\
+16 & 0 & 137 & odd & $q+1=17$ & no \\
+17 & 1 & 154 & even & $q-1=16$ & yes \\
+18 & 2 & 172 & even & $q-1=17$ & no \\
+19 & 3 & 191 & odd & $q+1=20$ & no \\
+20 & 0 & 211 & odd & $q+1=21$ & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}\label{lem:primepowers}
+Let $q=b^e\ge6$ be a prime power, with $b$ prime and $e\ge1$.
+\begin{enumerate}
+\item $q+1$ is a perfect square if and only if $q=8$.
+\item If $q-1$ is a perfect square, then $b\equiv1\pmod4$ and $e$ is odd.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) We have $8+1=9$. Conversely, let $q+1=h^2$ with $h\ge3$. Then $b^e=(h-1)(h+1)$, so $h-1$ and $h+1$ are powers of $b$,
+both at least $2$. So $b$ divides both, and hence their difference $2$. Thus $b=2$, and $h-1,h+1$ are powers of $2$ that
+differ by $2$. The only such pair is $2,4$, so $h=3$ and $q=8$.
+
+(2) Let $q-1=h^2$. Since $q\ge6$, $h\ge3$. Suppose $b=2$. Then $q\ge8$, so $q\equiv0\pmod8$, and $h^2=q-1$ is odd. But odd
+squares are $1$ modulo $8$, which gives $q\equiv2\pmod8$, a contradiction. So $b$ is odd. Since $b$ divides $h^2+1$,
+$-1$ is a quadratic residue modulo $b$, which for an odd prime $b$ means $b\equiv1\pmod4$. If $e$ were even, $q$ and
+$h^2$ would be positive squares that differ by $1$, which is impossible. So $e$ is odd.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:list}]
+Let $q\ge6$, and suppose that neither $q-1$ nor $q+1$ is a perfect square. By Theorem~\ref{thm:det} there is no symmetric
+configuration $((q^2+q+2)_{q+1})$. By Theorem~\ref{thm:equiv} there is no $(q+1)$-schedule. A schedule with more than
+$q+1$ rounds would contain one with $q+1$ rounds. Hence $W(q,q-1)\le q$. If $q$ is a prime power, then
+$W(q,q-1)\ge q$ by Lemma~\ref{lem:affine}, so $W(q,q-1)=q$.
+
+(1) For $6\le q\le50$ we have $5\le q-1$ and $q+1\le51$. The perfect squares between $5$ and $51$ are
+$9,16,25,36,49$. The integers $q$ with $6\le q\le50$ such that $q-1$ or $q+1$ is one of them are
+$8,10,15,17,24,26,35,37,48,50$.
+
+(2) This is Lemma~\ref{lem:primepowers}: $q+1$ is a square only for $q=8$, and if $q-1$ is a square then $q$ has the
+stated form.
+
+(3) By~(2), the exceptions are $8$ and the prime powers of the form $h^2+1$ with $h$ an integer. For $6\le
+h^2+1\le1000$ we need $3\le h\le31$. If $h$ is odd, then $h^2+1\equiv2\pmod8$, so $h^2+1$ is twice an odd number
+larger than $1$, and it is not a prime power. If $h$ is even, $h=4,6,\dots,30$, the numbers $h^2+1$ are $17$, $37$, $65=5\cdot13$,
+$101$, $145=5\cdot29$, $197$, $257$, $325=5^2\cdot13$, $401$, $485=5\cdot97$, $577$, $677$, $785=5\cdot157$ and
+$901=17\cdot53$. The numbers $17,37,101,197,257,401,577,677$ are primes, and the six factored numbers are not prime
+powers.
+
+(4) Since $7\equiv3\pmod4$, no power $7^e$ is $8$ or of the form in~(2). So the hypothesis holds for every $q=7^e$, and
+$7^e\ge7\ge6$ is a prime power.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+(1) Take $q=7$ in Corollary~\ref{cor:list}. Neither $6$ nor $8$ is a perfect square, and $7$ is a prime. So
+$W(7,6)=7$. In detail: Lemma~\ref{lem:affine} gives seven rounds on the $42$ players $(x,y)$ with $x\in\{0,\dots,5\}$
+and $y\in\mathbb F_7$. A schedule with eight or more rounds would contain one with exactly eight rounds, that is, a
+$(q+1)$-schedule with $q=7$. By Theorem~\ref{thm:equiv} there would be a symmetric configuration $(58_8)$. For it
+$s=29$ is odd, so by Theorem~\ref{thm:det} the number $8$ would be a perfect square. It is not.
+
+(2) Take $q=6$ in Corollary~\ref{cor:list}. Neither $5$ nor $7$ is a perfect square, so $W(6,5)\le6$. Six rounds on
+$30$ players in groups of five are the published best-known solution of Pegg~\cite{Pegg} and of Harvey's CSPLib
+results~\cite{HarveyCSP}, as cited in~\cite[Section~3, before Example~4]{MVAarx}. Miller, Valkov and Abel record it as
+the parallel classes of blocks of size five of a uniformly resolvable design $\mathrm{URD}(\{2,5\};30)$ with six such
+classes~\cite[Example~4, Section~6.3 and Table~B5]{MVAarx}.
+So $W(6,5)=6$. The value $C(6,5)=6$ in Table~3 of~\cite{WD} agrees with this.
+\end{proof}
+
+\section*{Code and data availability}
+The paper uses no data. The script \texttt{determinant\_condition.py} in the repository
+\url{https://github.com/yspennstate/social-golfer-42-players-seven-rounds} recomputes the condition of
+Theorem~\ref{thm:det} for every $q$ that occurs in the paper and prints the values of $q$ it excludes. The script
+\texttt{hasse\_check.py} computes the Hasse invariants of Remark~\ref{rem:hasse}. Both need only Python~3.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. On 21 November 2026 a Codex
+agent (OpenAI, model gpt-6.2-astra), working on a list of open problems, proposed Theorem~\ref{thm:main}(1),
+Theorems~\ref{thm:equiv} and~\ref{thm:det} and their proofs. An AI agent (Claude Opus~5.5, Anthropic) checked the
+argument independently. In December 2026 Claude Opus~5.5 agents (Anthropic), working in Claude Code, wrote the proofs
+out, added Theorem~\ref{thm:main}(2), and wrote the paper; a separate AI agent then refereed it, and the paper was
+revised in response. The function $W(g,p)$, the bound~\eqref{eq:E} and the table recording $7\le W(7,6)\le8$ are taken
+from Witt-D\"orring~\cite{WD}; the upper bound recorded there is the partner-count bound of Triska and
+Musliu~\cite{TM}. The constructions with seven rounds on $42$ players and six rounds on $30$ players, and the
+terminology of group divisible designs, are recorded in Miller, Valkov and Abel~\cite{MVAarx}; the six-round solution
+is due to Pegg~\cite{Pegg} and Harvey's CSPLib results~\cite{HarveyCSP}, as cited there. The classification of graphs
+with least eigenvalue at least $-2$ is due to Cameron, Goethals, Seidel and Shult~\cite{CGSS}; we use it in the form
+of Brouwer and Haemers~\cite{BH}. Theorems~\ref{thm:main} and~\ref{thm:equiv} are, as far as we know, new; we make no
+priority claim for the determinant argument of Theorem~\ref{thm:det}, which is a case of classical conditions. The author chose the
+line of problems and directed the work, and is responsible for every mathematical claim in the paper, for any remaining
+error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+
+\begin{longtable}{p{0.22\linewidth}p{0.7\linewidth}}
+\toprule
+$g$, $p$, $W(g,p)$ & number of groups, group size, largest number of rounds\\
+$E(g,p)$ & the pair-counting bound~\eqref{eq:E}\\
+$L(g,p)$, $C(g,p)$, $U(g,p)$ & lower bound, constructed value and upper bound in the table of~\cite{WD}\\
+$(v_k)$, $v$, $k$ & symmetric configuration with $v$ points and $v$ lines, $k$ points per line and $k$ lines per point\\
+$q$ & integer parameter; groups have size $q-1$ and there are $q$ groups per round\\
+$u$, $w$ & $q(q-1)$ players and $q(q+1)$ groups of a $(q+1)$-schedule\\
+$s$ & $(q^2+q+2)/2$\\
+$m$ & number of rounds of a schedule\\
+$\mathrm{RTD}(k,n)$ & resolvable transversal design~\cite[Definition~10]{MVAarx}\\
+$k$-GDD of type $g^\nu$ & group divisible design with blocks of size $k$ and $\nu$ groups of size $g$ (Remark~\ref{rem:rgdd})\\
+$\mathrm{URD}(\{2,5\};30)$ & uniformly resolvable design recorded in~\cite[Example~4]{MVAarx}\\
+$(q+1)$-schedule & schedule with $q+1$ rounds and groups of size $q-1$ on $u$ players\\
+$\mathbb F_q$, $X$ & field with $q$ elements, a subset of it with $q-1$ elements\\
+$V$, $R_i$, $\mathcal B$ & players, rounds and set of groups of a schedule\\
+$x'$, $P$ & the player missed by $x$, and the permutation matrix of $x\mapsto x'$\\
+$I$, $J$, $\mathbf 1$ & identity matrix, all-ones matrix, all-ones vector\\
+$N$ & player-group incidence matrix\\
+$\Gamma$, $A$ & graph on groups (adjacent: different rounds, disjoint) and its adjacency matrix\\
+$K$ & matrix of the relation ``same round''\\
+$U_0$, $\xi$ & round-constant vectors and their values on the rounds\\
+$L(H)$, $CP(m)$ & line graph of $H$, cocktail party graph on $2m$ vertices\\
+$L(H;a_1,\dots,a_n)$, $\hat H$ & generalized line graph, and $H$ with petals attached\\
+$G$, $A_G$ & a graph and its adjacency matrix\\
+$E_8$, $e_x$ & the root system of $240$ vectors, the vectors representing a graph in it\\
+$\varepsilon_i$, $I_+$, $\varphi$ & standard basis of $\mathbb Z^{m+1}$, index set and map in the proof of~\cite[Theorem~8.4.1(i)]{BH}\\
+$T$, $w'$, $\mu$ & vertex-edge incidence matrix, number of edges, multiplicity of the eigenvalue $-2$\\
+$H$, $n$, $E(H)$ & root graph of $\Gamma$, its number of vertices, its edge set\\
+$d(x)$, $d$ & degree of a vertex, one of the two degree values in $H$\\
+$f$ & the function $f(t)=1/t+1/(q+2-t)$\\
+$Y$, $y_j$ & the set of vertices of degree $q$ in $H$, and its elements\\
+$\mathcal C_j$ & classes of groups from the stars of $H$\\
+$r_i$, $c_j$, $\ell_R$, $\ell_C$ & new points and new lines of the configuration\\
+$\ell$, $\ell^*$ & a line, the line disjoint from it\\
+$\ell_1$, $\ell_2$, $\Lambda_a$ & deleted lines, lines through $a\in\ell_1$ other than $\ell_1$\\
+$M$, $x^*$, $P'$ & point-line incidence matrix, non-collinear point, its permutation matrix\\
+$h$, $b^e$ & an integer with $q+1=h^2$ or $q-1=h^2$, a prime power with $b$ prime\\
+$Z$ & the integer with $(\det M)^2=(q\pm1)Z^2$\\
+\bottomrule
+\end{longtable}
+
+
+\begin{thebibliography}{99}
+\bibitem{BH} A.~E.~Brouwer and W.~H.~Haemers, \emph{Spectra of graphs}, Universitext, Springer, New York, 2012;
+theorem and section numbers as in the monograph text dated 1 February 2011.
+\bibitem{CGSS} P.~J.~Cameron, J.-M.~Goethals, J.~J.~Seidel and E.~E.~Shult, \emph{Line graphs, root systems, and
+elliptic geometry}, J. Algebra \textbf{43} (1976), 305--327, \url{https://doi.org/10.1016/0021-8693(76)90162-9}.
+\bibitem{HW} W.~Harvey and T.~J.~Winterer, \emph{Solving the MOLR and social golfers problems}, in: Principles and
+Practice of Constraint Programming---CP 2005, Lecture Notes in Comput. Sci. \textbf{3709}, Springer, 2005, 286--300,
+\url{https://doi.org/10.1007/11564751_23}.
+\bibitem{JMOS} G.~J\"ager, K.~Markstr\"om, L.-D.~\"Ohman and D.~Shcherbak, \emph{Enumeration of sets of mutually
+orthogonal Latin rectangles}, Electron. J. Combin. \textbf{31} (2024), no.~1, P1.53,
+\url{https://doi.org/10.37236/9049}.
+\bibitem{MVAarx} A.~Miller, I.~Valkov and R.~J.~R.~Abel, \emph{Combinatorial solutions to the Social Golfer Problem and
+Social Golfer Problem with adjacent group sizes}, \arxiv{2507.23376v2}, 2025.
+\bibitem{MVA} A.~Miller, I.~Valkov and R.~J.~R.~Abel, \emph{Combinatorial solutions to the social golfer problem and
+the social golfer problem with adjacent group sizes}, Symmetry \textbf{18} (2026), no.~2, 269,
+\url{https://doi.org/10.3390/sym18020269}.
+\bibitem{Pegg} E.~Pegg, \emph{Math games: Social golfer problem},
+\url{http://www.mathpuzzle.com/MAA/54-Golf\%20Tournaments/mathgames_08_14_07.html}, accessed 2024-11-07 (data as
+in~\cite[reference 97]{MVAarx}).
+\bibitem{HarveyCSP} W.~Harvey, \emph{CSPLib problem 010: Social golfers problem, results},
+\url{http://www.csplib.org/Problems/prob010/results/} (data as in~\cite[reference 71]{MVAarx}).
+\bibitem{TM} M.~Triska and N.~Musliu, \emph{An improved SAT formulation for the social golfer problem}, Ann. Oper.
+Res. \textbf{194} (2012), no.~1, 427--438, \url{https://doi.org/10.1007/s10479-010-0702-5}.
+\bibitem{WD} G.~Witt-D\"orring, \emph{A constructive frontier for the social golfer problem}, Zenodo, 2026,
+\url{https://doi.org/10.5281/zenodo.23022670}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
