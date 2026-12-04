@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, December 2026.
 
+DOI: https://doi.org/10.5281/zenodo.24849980
+
 In the social golfer problem, W(g,p) is the largest number of rounds in which gp players can be split into g groups of
 p players, with no two players in a common group twice. The tables of Witt-Doerring and of Miller, Valkov and Abel
 record 7 <= W(7,6) <= 8. The paper proves W(7,6) = 7: forty-two players can play seven rounds in groups of six, but not
